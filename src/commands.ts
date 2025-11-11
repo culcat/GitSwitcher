@@ -403,15 +403,16 @@ export class Commands {
      * Scan for SSH keys in ~/.ssh directory
      */
     private async scanSSHKeys(): Promise<string[]> {
-        const fs = require('fs').promises;
-        const path = require('path');
-        const homeDir = require('os').homedir();
+        const fs = await import('fs');
+        const path = await import('path');
+        const os = await import('os');
 
+        const homeDir = os.homedir();
         const sshDir = path.join(homeDir, '.ssh');
         const keyFiles: string[] = [];
 
         try {
-            const files = await fs.readdir(sshDir);
+            const files = await fs.promises.readdir(sshDir);
             
             // Look for private keys (don't include public keys which end in .pub)
             const privateKeyFiles = files.filter(file => 
