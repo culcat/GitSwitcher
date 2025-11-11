@@ -1,0 +1,56 @@
+{
+  "name": "gitswitcher",
+  "displayName": "Git Account & SSH Switcher",
+  "description": "Switch between Git profiles and SSH keys in VS Code",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitswitcher.switchProfile",
+        "title": "Git Switcher: Switch Git Profile"
+      },
+      {
+        "command": "gitswitcher.manageProfiles",
+        "title": "Git Switcher: Manage Git Profiles"
+      },
+      {
+        "command": "gitswitcher.addProfile",
+        "title": "Git Switcher: Add New Git Profile"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Git Switcher",
+      "properties": {
+        "gitswitcher.profiles": {
+          "type": "array",
+          "default": [],
+          "description": "List of configured git profiles"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "ssh-config": "^4.0.0"
+  }
+}
